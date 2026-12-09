@@ -1,7 +1,9 @@
 name: IT Security Audit flyer (my account)
 on:
   schedule:
-    - cron: "44 21 * * *"   # 21:44 UTC = 4:44 PM Toronto (winter time)
+    # GitHub often starts scheduled jobs hours late, so this runs the day before
+    # (18:00 UTC = 1 PM Toronto) and asks Telegram to deliver at exactly SEND_AT the next morning.
+    - cron: "0 18 * * *"
   workflow_dispatch:
 jobs:
   post:
@@ -16,6 +18,7 @@ jobs:
         env:
           MEDIA: IT_Security_Audit.jpg
           CAPTION_FILE: audit_caption.txt
+          SEND_AT: "08:00"          # 8:00 AM Toronto
           TG_SESSION: ${{ secrets.TG_SESSION }}
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
